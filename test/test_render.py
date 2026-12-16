@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import sys
@@ -19,13 +20,21 @@ files_issues = glob("test/files/issue_*.json")
 files = files_basic + files_tutorial + files_issues
 
 
-def pytest_generate_tests(metafunc):
-    metafunc.parametrize("file", files)
-
-
+@pytest.mark.parametrize("file", files)
 def test_render(file):
     jinput = open(file).read()
     wavedrom.render(jinput)
+
+
+@pytest.mark.parametrize("file", files_assign)
+def test_assign_outputs(file):
+    with open(file) as f:
+        source = f.read()
+    outputs = [name for name, _ in json.loads(source)["assign"]]
+    svg = wavedrom.render(source).get_xml()
+    # IEC gate symbols also use the wirename class.
+    labels = svg.findall(".//tspan[@class='wirename']")
+    assert [label.text for label in labels if label.text in outputs] == outputs
 
 
 @pytest.fixture(scope="session")
@@ -41,6 +50,7 @@ def wavedromdir(tmpdir_factory):
 
 
 @pytest.mark.skipif(sys.version_info < (3, 6), reason="requires python3.6 or higher")
+@pytest.mark.parametrize("file", files)
 def test_upstream(tmpdir,wavedromdir,file):
     base = splitext(basename(file))[0]
     f_out = "{}/{}.svg".format(tmpdir, base)
