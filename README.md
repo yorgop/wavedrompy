@@ -64,6 +64,9 @@ This will render a as:
 
 ![Example 2](https://raw.githubusercontent.com/wallento/wavedrompy/2e8568d50561f534133d036fee3bd35756f416d9/doc/demo2.svg?sanitize=true "Example 2")
 
+To draw multiple outputs in one diagram, add one entry per output to `assign`,
+as in the [binary-to-Gray encoder](test/files/assign_binary2gray.json).
+
 You can find more examples [in the WaveDrom tutorial2](https://wavedrom.com/tutorial2.html).
 
 Finally, wavedrom can draw registers as bitfields:
