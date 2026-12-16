@@ -194,9 +194,6 @@ class Assign(SVGBase):
                     )
                 )
 
-        for t in tree:
-            content = self.draw_boxes(t, xmax)
-
         attr = {"viewBox": "0 0 {} {}".format(width, height)}
         template = svgwrite.Drawing(
             id="svgcontent_{index}".format(index=index), size=[width, height], **attr
@@ -204,6 +201,7 @@ class Assign(SVGBase):
         template.defs.add(svgwrite.container.Style(content=STYLE))
         g = self.container.g(transform="translate(0.5,0.5)")
         g.add(grid)
-        g.add(content)
+        for t in tree:
+            g.add(self.draw_boxes(t, xmax))
         template.add(g)
         return template
